@@ -1,0 +1,6 @@
+STEP1: FastQC
+/home/BIB/Software/FastQC/fastqc /home/BIB/Pipelines/Shotgun_seq/Data_2_sample/c1_s1_1.fastq.gz /home/BIB/Pipelines/Shotgun_seq/Data_2_sample/c1_s1_2.fastq.gz -o /home/Priyanka/meta 
+
+Step 2: Adapter Trimming and Quality Filtering
+
+java -jar /home/BIB/Software/Trimmomatic-0.39/trimmomatic-0.39.jar PE -threads 4 /home/BIB/Pipelines/Shotgun_seq/Data_2_sample/c1_s1_1.fastq.gz /home/BIB/Pipelines/Shotgun_seq/Data_2_sample/c1_s1_2.fastq.gz /home/Priyanka/meta/c1_s1_1p.fastq.gz /home/Priyanka/meta/c1_s1_1u.fastq.gz /home/Priyanka/meta/c1_s1_2p.fastq.gz /home/Priyanka/meta/c1_s1_2u.fastq.gz ILLUMINACLIP:/home/BIB/Software/Trimmomatic-0.39/adapters/TruSeq3-PE.fa:2:30:10 LEADING:3 TRAILING:3 SLIDINGWINDOW:4:20 MINLEN:50
